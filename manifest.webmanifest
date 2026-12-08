@@ -1,9 +1,9 @@
 {
-  "name": "LiveUpLife MVP 0.6",
+  "name": "LiveUpLife",
   "short_name": "LiveUpLife",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#080c18",
-  "theme_color": "#0b1020",
-  "lang": "ru"
+  "background_color": "#080d1b",
+  "theme_color": "#080d1b",
+  "icons": []
 }

@@ -3,108 +3,128 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1020">
+<meta name="theme-color" content="#080d1b">
+<title>LiveUpLife — MVP 0.7</title>
 <link rel="manifest" href="manifest.webmanifest">
-<title>LiveUpLife — MVP 0.6</title>
 <style>
-:root{--bg:#080c18;--panel:#11182b;--panel2:#161f36;--text:#eef2ff;--muted:#94a0bf;--line:#283451;--accent:#9b8cff;--accent2:#6fa3ff;--ok:#55c79a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button,input{font:inherit}button{cursor:pointer}.app{max-width:560px;min-height:100vh;margin:auto;background:linear-gradient(180deg,#11182b,#080c18);padding-bottom:90px}
-.top{position:sticky;top:0;z-index:5;padding:18px 20px 12px;background:rgba(8,12,24,.9);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.06)}
-.logo{font-size:23px;font-weight:900}.tagline{font-size:11px;color:var(--muted);margin-top:4px}
-main{padding:18px 20px}.view{display:none}.view.active{display:block}h1{font-size:29px;margin:8px 0}h2{font-size:18px;margin:20px 0 10px}p{color:var(--muted);line-height:1.5}
-.card{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:17px;margin:12px 0}.hero{padding:22px}.eyebrow{font-size:11px;color:#8794b4;letter-spacing:.08em}.class{font-size:26px;font-weight:900;margin-top:7px}.level{color:#c2cae1;font-size:13px;margin-top:6px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.stat{background:var(--panel2);border-radius:15px;padding:12px}.stat small{color:var(--muted)}.stat b{display:block;font-size:21px;margin-top:3px}
-.progress{height:7px;background:#252f4b;border-radius:99px;overflow:hidden;margin-top:8px}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:99px}
-.btn{width:100%;border:0;border-radius:15px;padding:14px;margin:6px 0;font-weight:800}.primary{background:linear-gradient(135deg,#738dff,#aa80ff);color:#fff}.secondary{background:#1d2741;color:#eef2ff;border:1px solid #303d5d}
-.option{width:100%;text-align:left;background:#121b31;border:1px solid #2c3858;color:#fff;border-radius:15px;padding:14px;margin:6px 0}.option.selected{border-color:var(--accent);background:#211f42}
-.option .muted{font-size:12px;color:var(--muted);margin-top:4px}.back{background:none;border:0;color:#aab5d0;padding:0 0 8px}
-.luna{display:flex;gap:12px}.avatar{width:42px;height:42px;min-width:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#dce7ff,#9d8cff);color:#1c2140;font-weight:900}
-.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);max-width:500px;width:calc(100% - 40px);background:#18233c;border:1px solid #354365;padding:13px 15px;border-radius:14px;display:none;z-index:20}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);max-width:560px;width:100%;height:76px;display:flex;background:rgba(8,12,24,.96);border-top:1px solid #27324e;z-index:10}.nav button{flex:1;border:0;background:none;color:#7885a5;font-size:10px}.nav button.active{color:#e9edff}.nav span{display:block;font-size:21px;margin-bottom:3px}
-.chip{display:inline-block;padding:7px 10px;border-radius:99px;background:#202b48;color:#c5cee5;font-size:12px;margin:3px}.list{margin:0;padding:0;list-style:none}.list li{padding:13px 0;border-bottom:1px solid #242e48}.list li:last-child{border-bottom:0}.green{color:var(--ok)}.warning{color:#ffc875}
+:root{--bg:#080d1b;--panel:#121b30;--panel2:#18243d;--line:#2a3858;--text:#eff3ff;--muted:#9ba9c8;--blue:#77a5ff;--violet:#a18cff;--green:#60d4a3;--amber:#ffc978;--red:#ff8c9a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}
+.app{max-width:620px;min-height:100vh;margin:auto;background:linear-gradient(180deg,#111a2e,#080d1b);padding-bottom:100px}
+header{position:sticky;top:0;z-index:5;padding:16px 20px 13px;background:rgba(8,13,27,.94);backdrop-filter:blur(16px);border-bottom:1px solid #202b45}
+.logo{font-size:25px;font-weight:900;letter-spacing:-.6px}.tag{color:var(--muted);font-size:12px;margin-top:3px}
+main{padding:18px 18px 30px}.view{display:none}.view.active{display:block}h1{font-size:27px;margin:6px 0 8px}h2{font-size:18px;margin:17px 0 9px}p{color:var(--muted);line-height:1.5;margin:8px 0}
+.card{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:17px;margin:12px 0}.hero{padding:21px}.eyebrow{font-size:11px;letter-spacing:.1em;color:#93a3c8}.class{font-size:27px;font-weight:900;margin:7px 0}.level{font-size:14px;color:#c5cee4}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}.stat{background:var(--panel2);padding:12px;border-radius:15px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:22px;margin-top:4px}.bar{height:7px;border-radius:20px;background:#293653;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--violet));border-radius:20px}
+.btn{border:0;border-radius:14px;padding:13px 15px;font-weight:800;width:100%;margin:5px 0}.primary{background:linear-gradient(120deg,#668fff,#a28aff);color:white}.secondary{background:#202d49;color:var(--text);border:1px solid #354567}.danger{background:#3a202e;color:#ffc3ca;border:1px solid #69404d}.smallbtn{width:auto;padding:8px 11px;font-size:12px}
+.option{width:100%;text-align:left;background:#141f36;color:var(--text);border:1px solid #30405f;border-radius:15px;padding:14px;margin:6px 0}.option .sub{font-size:12px;color:var(--muted);margin-top:5px}.option:active{border-color:var(--violet)}
+.luna{display:flex;gap:12px;align-items:flex-start}.avatar{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#dce7ff,#9d8cff);color:#202343;font-weight:900}
+.nav{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:620px;display:flex;height:76px;padding-bottom:env(safe-area-inset-bottom);background:rgba(8,13,27,.97);border-top:1px solid #293653}.nav button{flex:1;background:none;border:0;color:#8492b3;font-size:10px;padding:8px 1px}.nav button.active{color:#f0f3ff}.nav b{display:block;font-size:21px;font-weight:500;margin-bottom:3px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted)}.pill{display:inline-block;border-radius:30px;background:#222e4b;color:#cbd5ed;padding:5px 9px;font-size:11px;margin:2px}.good{color:var(--green)}.warn{color:var(--amber)}.tiny{font-size:11px}.event{padding:12px 0;border-bottom:1px solid #293653}.event:last-child{border-bottom:0}.event b{display:block}.event small{display:block;color:var(--muted);margin-top:3px}.event button{float:right}
+.metricgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.metric{background:#17233b;border-radius:13px;padding:11px}.metric strong{display:block;font-size:20px}.metric small{font-size:11px;color:var(--muted)}
+.notice{padding:12px 13px;background:#1b2944;border:1px solid #34476d;border-radius:14px;color:#cbd7f2;font-size:13px;line-height:1.45;margin:10px 0}
+.field{width:100%;padding:12px;border-radius:12px;border:1px solid #354567;background:#101a2e;color:white;margin:5px 0 10px}
+.confirm{border:1px solid #5b548b;background:#211f40;border-radius:16px;padding:14px;margin-top:12px}
+.empty{text-align:center;padding:22px 10px;color:var(--muted)}
+@media(min-width:560px){main{padding:22px}.nav{height:82px}.nav button{font-size:12px}}
 </style>
 </head>
-<body>
-<div class="app">
-<header class="top"><div class="logo">LiveUpLife</div><div class="tagline">Не прокачивай персонажа. Прокачивай себя.</div></header>
+<body><div class="app">
+<header><div class="logo">LiveUpLife</div><div class="tag">Не прокачивай персонажа. Прокачивай себя.</div></header>
 <main>
 <section id="character" class="view active">
-<div class="card hero"><div class="eyebrow">ТВОЙ ПЕРСОНАЖ</div><div class="class" id="className">Путешественник</div><div class="level" id="level">Уровень 1 · 0 XP</div><div class="stats" id="stats"></div></div>
-<div class="card luna"><div class="avatar">L</div><div><b>Луна</b><p id="luna">Создай стартовый профиль. Дальше персонажа будет формировать твоя реальная жизнь.</p></div></div>
-<button class="btn primary" data-go="action">⚡ Записать действие</button>
-<button class="btn secondary" data-go="create">✨ Создать персонажа</button>
+ <div class="card hero"><div class="eyebrow">ТВОЙ ПЕРСОНАЖ</div><div class="class" id="className">Путешественник</div><div class="level" id="level">Уровень 1 · 0 XP</div><div class="bar"><i id="xpbar" style="width:0%"></i></div><div class="tiny muted" id="xpnext">0 / 100 XP до следующего уровня</div><div class="stats" id="stats"></div></div>
+ <div class="card luna"><div class="avatar">L</div><div><b>Луна · AI Engine 0.7</b><p id="lunaText">Я анализирую не отдельное нажатие, а историю твоих реальных действий. Начнём с честных данных.</p></div></div>
+ <button class="btn primary" data-go="action">＋ Записать реальное действие</button>
+ <button class="btn secondary" data-go="quests">Посмотреть персональные квесты →</button>
+ <div class="notice">Демо-движок 0.7: аналитика и рекомендации рассчитываются локально по твоей истории. Подключённой внешней AI-модели пока нет.</div>
 </section>
-
-<section id="create" class="view">
-<button class="back" data-go="character">← Назад</button><h1>Создание пути</h1><p>Стартовые ответы задают направление, но не фиксируют класс навсегда.</p>
-<h2>Что сейчас сильнее?</h2><div id="directions"></div>
-<h2>Что развивать?</h2><div id="goals"></div>
-<button class="btn primary" id="createBtn">Создать персонажа</button>
-</section>
-
 <section id="action" class="view">
-<button class="back" data-go="character">← Назад</button><h1>Реальное действие</h1><p>Выбирай только то, что действительно сделал.</p><div id="actions"></div><div id="result"></div>
+ <h1>Реальное действие</h1><p>Выбирай только то, что действительно сделал. Перед записью ты увидишь подтверждение.</p>
+ <div id="actions"></div><div id="pending"></div>
 </section>
-
 <section id="history" class="view">
-<h1>История</h1><div class="card"><div id="history"></div></div><div class="card"><div class="eyebrow">АНАЛИЗ</div><div id="analysis"></div></div>
+ <h1>История и аналитика</h1><p>Сводка пересчитывается из записанных событий. Удаление тестовой записи пересчитает XP и характеристики.</p>
+ <div class="metricgrid" id="metrics"></div>
+ <h2>Периоды анализа</h2><div id="periods"></div>
+ <h2>Последние действия</h2><div class="card" id="historyList"></div>
+ <button class="btn danger" id="clearNew">Удалить мои тестовые действия</button>
 </section>
-
 <section id="quests" class="view">
-<h1>Квесты</h1><p>Система выбирает задания по тому, что сейчас сильное и что отстаёт.</p><div id="questsList"></div>
+ <h1>Персональные квесты</h1><p>Квесты формируются из твоего баланса характеристик и активности за последние 7 дней.</p><div id="questList"></div>
 </section>
-
 <section id="forecast" class="view">
-<h1>Кем ты становишься?</h1><div class="card hero"><div class="eyebrow">ТЕКУЩИЙ ВЕКТОР</div><div class="class" id="forecastClass"></div><p id="forecastWhy"></p></div>
-<div class="card"><div class="eyebrow">ПОЧЕМУ</div><div id="reasons"></div></div>
-<div class="card"><div class="eyebrow">ТОЧКА РОСТА</div><div id="gap"></div></div>
-<button class="btn primary" data-go="quests">Получить следующий квест →</button>
+ <h1>Кем ты становишься?</h1>
+ <div class="card hero"><div class="eyebrow">ТЕКУЩИЙ ВЕКТОР</div><div class="class" id="forecastClass"></div><p id="forecastWhy"></p></div>
+ <div class="card"><div class="eyebrow">ЧТО ПОКАЗЫВАЮТ ДАННЫЕ</div><div id="reasons"></div></div>
+ <div class="card"><div class="eyebrow">СЛЕДУЮЩАЯ ТОЧКА РОСТА</div><div id="gap"></div></div>
+</section>
+<section id="profile" class="view">
+ <h1>Профиль и данные</h1><div class="card"><b>Перенос из MVP 0.6</b><p id="migrationText">Проверяю локальные данные…</p><button class="btn secondary" id="reimport">Повторно проверить старые данные</button></div>
+ <div class="card"><b>Правила XP</b><p>XP персонажа равен сумме стартового опыта и всех новых записанных событий. Уровень повышается каждые 100 XP. При удалении события опыт и характеристики пересчитываются.</p></div>
+ <div class="card"><b>Хранение</b><p>Данные пока хранятся локально в браузере этого устройства. Они не синхронизируются между телефонами и не отправляются на сервер.</p></div>
+ <button class="btn danger" id="resetAll">Полностью сбросить локальные данные</button>
 </section>
 </main>
-
 <nav class="nav">
-<button data-go="character" class="active"><span>◈</span>Персонаж</button>
-<button data-go="action"><span>＋</span>Действие</button>
-<button data-go="history"><span>◷</span>История</button>
-<button data-go="quests"><span>◇</span>Квесты</button>
-<button data-go="forecast"><span>✦</span>Прогноз</button>
+ <button class="active" data-go="character"><b>◈</b>Персонаж</button><button data-go="action"><b>＋</b>Действие</button><button data-go="history"><b>◷</b>История</button><button data-go="quests"><b>◇</b>Квесты</button><button data-go="forecast"><b>✦</b>Прогноз</button>
 </nav>
-<div id="toast" class="toast"></div>
 </div>
 <script>
-const KEY="livelup06";
-const blank={direction:"",goals:[],xp:0,stats:{strength:0,endurance:0,intelligence:0,mastery:0,willpower:0,reputation:0},history:[]};
-let s=JSON.parse(localStorage.getItem(KEY)||"null")||structuredClone(blank);
+const STORE="livelup07", OLD="livelup06";
 const labels={strength:"Сила",endurance:"Выносливость",intelligence:"Интеллект",mastery:"Мастерство",willpower:"Воля",reputation:"Репутация"};
-const dirs=[["physical","Физическое развитие","спорт, тело, выносливость"],["mind","Интеллект","учёба, знания, концентрация"],["craft","Создание","профессия, проекты, навыки"],["lead","Лидерство","люди, команда, ответственность"]];
-const goals=Object.entries(labels);
+const keys=Object.keys(labels);
 const acts=[
-["run","🏃","Пробежал 5 км",35,{endurance:2,willpower:1}],
-["study","📚","Учился 30 минут",25,{intelligence:2,willpower:1}],
-["workout","🏋️","Потренировался",40,{strength:2,willpower:2}],
-["craft","🛠️","Работал над навыком/проектом",30,{mastery:2,intelligence:1}],
-["team","🤝","Помог команде / провёл тренировку",25,{reputation:2,willpower:1}],
-["save","💰","Отложил деньги",20,{willpower:1,mastery:1}]
+{id:"run",icon:"🏃",name:"Пробежал 5 км",xp:35,stats:{endurance:2,willpower:1},desc:"Кардио и регулярность"},
+{id:"study",icon:"📚",name:"Учился 30 минут",xp:25,stats:{intelligence:2,willpower:1},desc:"Знания и концентрация"},
+{id:"workout",icon:"🏋️",name:"Потренировался",xp:40,stats:{strength:2,willpower:2},desc:"Сила и дисциплина"},
+{id:"craft",icon:"🛠️",name:"Работал над навыком/проектом",xp:30,stats:{mastery:2,intelligence:1},desc:"Практическое мастерство"},
+{id:"team",icon:"🤝",name:"Помог команде / провёл тренировку",xp:25,stats:{reputation:2,willpower:1},desc:"Вклад в команду"},
+{id:"save",icon:"💰",name:"Отложил деньги",xp:20,stats:{willpower:1,mastery:1},desc:"Финансовая устойчивость"}
 ];
-const $=q=>document.querySelector(q);
-function save(){localStorage.setItem(KEY,JSON.stringify(s))}
-function level(){return Math.floor(s.xp/100)+1}
-function cls(){let x=s.stats;if(x.strength>=4&&x.endurance>=4&&x.willpower>=3)return["Воин-стратег","Сила + выносливость + воля формируют устойчивый физический профиль."];if(x.intelligence>=4&&x.mastery>=3)return["Инженер-стратег","Знания превращаются в практическое мастерство."];if(x.intelligence>=5&&x.willpower>=3)return["Маг-стратег","Интеллект поддерживается дисциплиной."];if(x.reputation>=4&&x.willpower>=3)return["Лидер","Сильны ответственность, команда и действие."];let a=Object.entries(x).sort((a,b)=>b[1]-a[1]);return a[0][1]?["Гибрид: "+labels[a[0]],"Профиль пока формируется из нескольких направлений."] : ["Путешественник","Нужно больше реальных действий."]}
-function toast(t){let e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(window.tt);window.tt=setTimeout(()=>e.style.display="none",2500)}
-function go(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$("#"+id).classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.go===id));render();scrollTo(0,0)}
-document.addEventListener("click",e=>{let b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
-function renderStats(){let max=Math.max(10,...Object.values(s.stats));$("#stats").innerHTML=Object.entries(s.stats).map(([k,v])=>`<div class="stat"><small>${labels[k]}</small><b>${v}</b><div class="progress"><i style="width:${Math.min(100,v/max*100)}%"></i></div></div>`).join("")}
-function renderCreate(){ $("#directions").innerHTML=dirs.map(d=>`<button class="option ${s.direction===d[0]?"selected":""}" data-dir="${d[0]}"><b>${d[1]}</b><div class="muted">${d[2]}</div></button>`).join("");$("#goals").innerHTML=goals.map(([k,v])=>`<button class="option ${s.goals.includes(k)?"selected":""}" data-goal="${k}">${v}</button>`).join("");}
-$("#createBtn").onclick=()=>{if(!s.direction)return toast("Выбери стартовое направление.");if(!s.goals.length)return toast("Выбери хотя бы одну характеристику.");s.xp=Math.max(s.xp,10);save();toast("Персонаж создан ✨");go("character")};
-document.addEventListener("click",e=>{if(e.target.closest("[data-dir]")){s.direction=e.target.closest("[data-dir]").dataset.dir;save();renderCreate()}if(e.target.closest("[data-goal]")){let k=e.target.closest("[data-goal]").dataset.goal;s.goals=s.goals.includes(k)?s.goals.filter(x=>x!==k):[...s.goals,k];save();renderCreate()}});
-function renderActions(){$("#actions").innerHTML=acts.map(a=>`<button class="option" data-action="${a[0]}"><span style="font-size:22px">${a[1]}</span> <b>${a[2]}</b><div class="muted">+${a[3]} XP · ${Object.entries(a[4]).map(([k,v])=>"+"+v+" "+labels[k]).join(" · ")}</div></button>`).join("")}
-document.addEventListener("click",e=>{let b=e.target.closest("[data-action]");if(!b)return;let a=acts.find(x=>x[0]===b.dataset.action);s.xp+=a[3];Object.entries(a[4]).forEach(([k,v])=>s.stats[k]+=v);s.history.unshift({name:a[2],xp:a[3],date:new Date().toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})});s.history=s.history.slice(0,50);save();$("#result").innerHTML=`<div class="card"><b class="green">Действие засчитано ⚡</b><p>+${a[3]} XP · ${Object.entries(a[4]).map(([k,v])=>"+"+v+" "+labels[k]).join(" · ")}</p><button class="btn secondary" data-go="forecast">Посмотреть влияние →</button></div>`;$("#luna").textContent=`Это действие усилило ${Object.keys(a[4]).map(k=>labels[k]).join(" и ")}. Я учитываю повторяемость и баланс, а не только один результат.`;toast("Прогресс сохранён");render()});
-function renderHistory(){$("#history").innerHTML=s.history.length?s.history.map(h=>`<div style="padding:12px 0;border-bottom:1px solid #26304a"><b>${h.name}</b><div style="color:#8995b4;font-size:12px">${h.date} · +${h.xp} XP</div></div>`).join(""):"<p>Пока пусто. Соверши первое реальное действие.</p>";let top=Object.entries(s.stats).sort((a,b)=>b[1]-a[1]).slice(0,3);$("#analysis").innerHTML=`<p>Всего действий: <b>${s.history.length}</b><br>Уровень: <b>${level()}</b><br>XP: <b>${s.xp}</b></p>${top.map(([k,v])=>`<span class="chip">${labels[k]} ${v}</span>`).join("")}`}
-function renderForecast(){let c=cls();$("#className").textContent=c[0];$("#level").textContent=`Уровень ${level()} · ${s.xp} XP`;$("#forecastClass").textContent=c[0];$("#forecastWhy").textContent=c[1];let top=Object.entries(s.stats).sort((a,b)=>b[1]-a[1]).slice(0,3);$("#reasons").innerHTML=top.map(([k,v])=>`<p>• ${labels[k]} — ${v} очков</p>`).join("")||"<p>Данных пока мало.</p>";let low=Object.entries(s.stats).sort((a,b)=>a[1]-b[1])[0];$("#gap").innerHTML=`<p>Сейчас отстаёт: <b>${labels[low[0]]}</b>.</p><p>Следующий квест стоит направить сюда, чтобы развитие не стало односторонним.</p>`}
-function renderQuests(){let low=Object.entries(s.stats).sort((a,b)=>a[1]-b[1])[0][0];let map={strength:["Сила","Сделай силовую тренировку"],endurance:["Выносливость","Сделай кардио или пробежку"],intelligence:["Интеллект","Занимайся новым материалом 30 минут"],mastery:["Мастерство","Поработай 30 минут над профессиональным навыком"],willpower:["Воля","Выполни запланированное действие без переноса"],reputation:["Репутация","Помоги команде или другому человеку"]};let q=map[low];$("#questsList").innerHTML=`<div class="card"><div class="eyebrow">АДАПТИВНЫЙ КВЕСТ</div><h2>${q[0]}</h2><p>${q[1]}</p><button class="btn primary" data-go="action">Я выполнил →</button></div><div class="card"><div class="eyebrow">ПРИНЦИП</div><p>Квест выбран не случайно: он закрывает текущий пробел в твоём профиле.</p></div>`}
-function render(){renderStats();renderCreate();renderActions();renderHistory();renderForecast();renderQuests()}
+const blank=()=>({version:7,xpBase:0,baseStats:Object.fromEntries(keys.map(k=>[k,0])),events:[],legacy:[],profile:{direction:"",goals:[]},createdAt:new Date().toISOString()});
+let state=load();
+let pendingId=null;
+function safeParse(v){try{return JSON.parse(v)}catch(e){return null}}
+function load(){
+ const current=safeParse(localStorage.getItem(STORE)); if(current&&current.version===7)return current;
+ let n=blank(),old=safeParse(localStorage.getItem(OLD));
+ if(old){
+  n.profile={direction:old.direction||"",goals:Array.isArray(old.goals)?old.goals:[]};
+  n.baseStats={...n.baseStats,...(old.stats||{})};
+  const hist=Array.isArray(old.history)?old.history:[];
+  const sum=hist.reduce((a,h)=>a+(Number(h.xp)||0),0);
+  n.xpBase=Math.max(Number(old.xp)||0,sum);
+  n.legacy=hist.map((h,i)=>({id:"legacy-"+i,name:h.name||"Старое действие",xp:Number(h.xp)||0,dateText:h.date||"Импортировано из MVP 0.6"}));
+  localStorage.setItem(STORE,JSON.stringify(n));
+  return n;
+ }
+ return n;
+}
+function save(){localStorage.setItem(STORE,JSON.stringify(state))}
+function sumNewXP(){return state.events.reduce((a,e)=>a+e.xp,0)}
+function totalXP(){return state.xpBase+sumNewXP()}
+function level(){return Math.floor(totalXP()/100)+1}
+function statsNow(){let x={...state.baseStats};state.events.forEach(e=>Object.entries(e.stats).forEach(([k,v])=>x[k]=(x[k]||0)+v));return x}
+function toast(msg){let t=document.getElementById("toast");if(!t)return; t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",2200)}
+function go(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.go===id));render();window.scrollTo(0,0)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
+function classInfo(x){let ranked=Object.entries(x).sort((a,b)=>b[1]-a[1]);let [k,v]=ranked[0];if(!v)return["Путешественник","Пока мало данных. Твой класс сформируется из реальных действий."];let second=ranked[1];if(x.strength>=6&&x.endurance>=6&&x.willpower>=5)return["Воин-стратег","Физическая подготовка сочетается с выносливостью и дисциплиной."];if(x.intelligence>=6&&x.mastery>=5)return["Инженер-стратег","Ты соединяешь знания с практическим мастерством."];if(x.reputation>=5&&x.willpower>=5)return["Лидер","Командный вклад и ответственность заметны в твоих действиях."];if(x.intelligence>=7&&x.willpower>=4)return["Маг-стратег","Интеллект поддерживается последовательностью действий."];return["Гибрид: "+labels[k],"Сейчас сильнее всего развивается направление «"+labels[k]+"», но профиль ещё формируется."]}
+function renderCharacter(){let x=statsNow(),xp=totalXP(),within=xp%100,c=classInfo(x);document.getElementById("className").textContent=c[0];document.getElementById("level").textContent=`Уровень ${level()} · ${xp} XP`;document.getElementById("xpbar").style.width=within+"%";document.getElementById("xpnext").textContent=`${within} / 100 XP до следующего уровня`;let max=Math.max(10,...Object.values(x));document.getElementById("stats").innerHTML=keys.map(k=>`<div class="stat"><small>${labels[k]}</small><strong>${x[k]||0}</strong><div class="bar"><i style="width:${Math.min(100,(x[k]||0)/max*100)}%"></i></div></div>`).join("");let a=analytics(7),weak=weakest(x);document.getElementById("lunaText").textContent=a.count?`За последние 7 дней записано ${a.count} действий. Сейчас сильнее всего «${labels[strongest(x)]}», а точка роста — «${labels[weak]}». Это предварительный анализ правил, не медицинская или финансовая оценка.`:"Я пока не вижу новых действий за последние 7 дней. Запиши то, что действительно сделал, и я начну анализировать тенденции."}
+function renderActions(){document.getElementById("actions").innerHTML=acts.map(a=>`<button class="option" data-pick="${a.id}"><b>${a.icon} ${a.name}</b><div class="sub">+${a.xp} XP · ${Object.entries(a.stats).map(([k,v])=>"+"+v+" "+labels[k]).join(" · ")}</div><div class="sub">${a.desc}</div></button>`).join("");}
+function renderPending(){let el=document.getElementById("pending");if(!pendingId){el.innerHTML="";return}let a=acts.find(x=>x.id===pendingId);el.innerHTML=`<div class="confirm"><b>Подтвердить действие?</b><p>${a.icon} ${a.name} · +${a.xp} XP</p><p class="tiny">Записывай только если действительно выполнил это действие.</p><button class="btn primary" id="confirmAction">Да, засчитать</button><button class="btn secondary" id="cancelAction">Отмена</button></div>`}
+document.addEventListener("click",e=>{let pick=e.target.closest("[data-pick]");if(pick){pendingId=pick.dataset.pick;renderPending()}});
+document.addEventListener("click",e=>{if(e.target.id==="cancelAction"){pendingId=null;renderPending()}if(e.target.id==="confirmAction"&&pendingId){let a=acts.find(x=>x.id===pendingId);state.events.unshift({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),actionId:a.id,name:a.name,xp:a.xp,stats:a.stats,at:new Date().toISOString()});pendingId=null;save();render();go("character")}});
+function analytics(days){let cutoff=Date.now()-days*86400000;let ev=state.events.filter(e=>new Date(e.at).getTime()>=cutoff);let by={};keys.forEach(k=>by[k]=0);ev.forEach(e=>Object.entries(e.stats).forEach(([k,v])=>by[k]+=v));return{count:ev.length,xp:ev.reduce((a,e)=>a+e.xp,0),by}}
+function strongest(x){return Object.entries(x).sort((a,b)=>b[1]-a[1])[0][0]}
+function weakest(x){return Object.entries(x).sort((a,b)=>a[1]-b[1])[0][0]}
+function renderHistory(){let ev=state.events;let a7=analytics(7),a30=analytics(30),a90=analytics(90);document.getElementById("metrics").innerHTML=[["Всего XP",totalXP()],["Новых действий",ev.length],["XP за 7 дней",a7.xp]].map(x=>`<div class="metric"><small>${x[0]}</small><strong>${x[1]}</strong></div>`).join("");document.getElementById("periods").innerHTML=[["7 дней",a7],["30 дней",a30],["90 дней",a90]].map(([n,a])=>`<div class="card"><div class="row"><b>${n}</b><span class="pill">${a.count} действий · ${a.xp} XP</span></div><p class="tiny">Вклад: ${Object.entries(a.by).filter(x=>x[1]).map(([k,v])=>labels[k]+" +"+v).join(" · ")||"пока нет записей"}</p></div>`).join("");let legacy=state.legacy.map(e=>`<div class="event"><b>${e.name}</b><small>${e.dateText} · +${e.xp} XP <span class="pill">импорт 0.6</span></small></div>`).join("");let recent=ev.map(e=>`<div class="event"><button class="btn danger smallbtn" data-delete="${e.id}">Удалить</button><b>${e.name}</b><small>${new Date(e.at).toLocaleString("ru-RU")} · +${e.xp} XP</small></div>`).join("");document.getElementById("historyList").innerHTML=recent+legacy||'<div class="empty">Пока нет записей.</div>';document.getElementById("migrationText").textContent=state.legacy.length?`Импортировано старых записей: ${state.legacy.length}. Старые XP учтены как стартовый баланс (${state.xpBase} XP), новые события считаются отдельно.`:"Старые данные MVP 0.6 не найдены в этом браузере. Новая история начнётся с нуля."}
+document.addEventListener("click",e=>{let b=e.target.closest("[data-delete]");if(!b)return;let id=b.dataset.delete;if(confirm("Удалить эту запись? XP и характеристики пересчитаются.")){state.events=state.events.filter(x=>x.id!==id);save();render()}});
+function renderQuests(){let x=statsNow(),w=weakest(x),a7=analytics(7);let map={strength:["Сила","Запланируй подходящую силовую тренировку с учётом восстановления."],endurance:["Выносливость","Выбери посильную прогулку, пробежку или кардио."],intelligence:["Интеллект","Выдели 25–30 минут на изучение новой темы."],mastery:["Мастерство","Поработай 30 минут над конкретным профессиональным навыком."],willpower:["Воля","Выбери одну реалистичную задачу и доведи её до конца."],reputation:["Репутация","Помоги команде или поделись полезным знанием."]};let q=map[w];document.getElementById("questList").innerHTML=`<div class="card"><div class="eyebrow">КВЕСТ ПО ТЕКУЩЕМУ БАЛАНСУ</div><h2>${q[0]}</h2><p>${q[1]}</p><span class="pill">Сейчас отстающая характеристика</span></div><div class="card"><div class="eyebrow">КВЕСТ ПО РЕГУЛЯРНОСТИ</div><h2>Одна осознанная запись</h2><p>Зафиксируй одно реальное действие после выполнения. За последние 7 дней записано ${a7.count} действий.</p></div><div class="notice">Рекомендации основаны на простых правилах и текущих данных. Это ещё не подключённая языковая AI-модель.</div>`}
+function renderForecast(){let x=statsNow(),c=classInfo(x),a=analytics(7),a30=analytics(30),top=Object.entries(x).sort((a,b)=>b[1]-a[1]).slice(0,3),w=weakest(x);document.getElementById("forecastClass").textContent=c[0];document.getElementById("forecastWhy").textContent=c[1];document.getElementById("reasons").innerHTML=`<p>За 7 дней: <b>${a.count}</b> новых действий и <b>${a.xp} XP</b>.</p><p>За 30 дней: <b>${a30.count}</b> новых действий.</p><p>Сильные стороны по накопленным очкам: ${top.map(([k,v])=>labels[k]+" ("+v+")").join(", ")}.</p>`;document.getElementById("gap").innerHTML=`<b>${labels[w]}</b> — сейчас наименьшее значение среди характеристик. Квесты предлагают уделить этому направлению внимание, не игнорируя отдых и реальные ограничения.`}
+function render(){renderCharacter();renderActions();renderPending();renderHistory();renderQuests();renderForecast()}
+document.getElementById("clearNew").onclick=()=>{if(confirm("Удалить все новые тестовые действия? Импортированные старые записи и стартовые характеристики останутся.")){state.events=[];save();render()}};
+document.getElementById("resetAll").onclick=()=>{if(confirm("Полностью удалить локальные данные LiveUpLife 0.7 на этом устройстве? Это нельзя отменить.")){localStorage.removeItem(STORE);localStorage.removeItem(OLD);state=blank();save();render();go("character")}};
+document.getElementById("reimport").onclick=()=>{let old=safeParse(localStorage.getItem(OLD));if(!old){alert("Данные MVP 0.6 в этом браузере не найдены.");return}alert("Старые данные уже были проверены при первом запуске. Чтобы не задвоить историю, повторный импорт не выполняется.")};
 render();
 </script>
-</body>
-</html>
+</div></body></html>

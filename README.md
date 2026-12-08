@@ -1,18 +1,18 @@
-# LiveUpLife MVP 0.6
+# LiveUpLife MVP 0.7
 
-Мобильный веб-прототип LiveUpLife.
+Mobile-first prototype for real-life development with RPG progression.
 
-## Что работает
-- создание стартового профиля;
-- характеристики;
-- действия -> XP -> рост характеристик;
-- история;
-- прогноз класса;
-- адаптивный квест по слабой характеристике;
-- сохранение прогресса в браузере.
+## What's new in 0.7
+- XP is calculated from a single source of truth: starting balance + new recorded events.
+- Level progress updates from XP (100 XP per level).
+- Action confirmation before recording to reduce accidental taps.
+- History supports deleting individual new test events and recalculates XP/stats.
+- 7/30/90-day analytics.
+- Rule-based quest and character-class recommendations with explanations.
+- Attempts a one-time migration from localStorage key `livelup06`.
 
-## Запуск
-Открой `index.html` через веб-сервер или размести папку на любом статическом хостинге.
-Для iPhone лучше открывать опубликованный адрес в Safari и при желании добавить сайт на экран «Домой».
+## Publish on GitHub Pages
+Upload `index.html`, `manifest.webmanifest`, and `README.md` to the repository root, replacing existing files. Keep GitHub Pages set to the main branch and `/ (root)`.
 
-Важно: локальный предпросмотр файла внутри приложения «Файлы» может не выполнять JavaScript. Для полноценной работы нужен веб-сервер/хостинг.
+## Important limitations
+This is a front-end prototype. Data is stored locally in the current browser/device and does not sync across devices. The recommendations are rule-based, not a connected external AI model. No API key is included.
